@@ -15,6 +15,7 @@ require_relative '../spider_crawler_service/spider_crawler'
 require_relative '../url_fetcher_service/url_fetcher'
 require_relative '../robots_txt_parser_service/robots_txt_parser'
 require_relative '../pagination_service/pagination_param_detector'
+require_relative 'jsonld_cleaner'
 
 require 'securerandom'
 require 'openssl'

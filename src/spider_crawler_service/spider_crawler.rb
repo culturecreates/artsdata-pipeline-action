@@ -1,4 +1,5 @@
 require_relative '../config/spider_config'
+require_relative '../lib/jsonld_cleaner'
 module SpiderCrawlerService
   class SpiderCrawler
     def initialize(url:, page_fetcher:, sparql:, robots_txt_content:, max_pages: nil)
@@ -347,6 +348,7 @@ module SpiderCrawlerService
     private
     def fetch_graph(page_url:, page_data:)
       loaded_graph = RDF::Graph.new
+      page_data = JsonLdCleaner.remove_empty_values(page_data)
         begin
           RDF::Reader.for(:rdfa).new(page_data,base_uri: page_url, logger: false) do |reader|
             loaded_graph << reader
