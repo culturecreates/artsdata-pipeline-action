@@ -1,4 +1,5 @@
 require 'linkeddata'
+require_relative '../lib/jsonld_cleaner'
 
 module GraphFetcherService
   class LinkedDataGraphFetcher < GraphFetcherService::GraphFetcher
@@ -18,6 +19,9 @@ module GraphFetcherService
         entity_url = entity_url.gsub(' ', '+')
         loaded_graph = RDF::Graph.new
         data,_ = @page_fetcher.fetcher_with_retry(page_url: entity_url)
+        # Drop empty JSON-LD values (e.g. "sameAs": "") so they do not resolve
+        # to the page URL (#150).
+        data = JsonLdCleaner.remove_empty_values(data)
         begin
           RDF::Reader.for(:rdfa).new(data, base_uri: entity_url, logger: false) do |reader|
             loaded_graph << reader
